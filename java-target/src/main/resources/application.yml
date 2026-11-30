@@ -34,7 +34,14 @@ server:
 # Security
 jwt:
   secret: ${JWT_SECRET:change-me-in-production-change-me-in-production}
-  expiration-ms: 1800000  # 30 minutes (legacy SESSION_TIMEOUT_MIN)
+  expiration-ms: 1800000  # 30 minutes from login, absolute (BR-SEC-009)
+
+hrms:
+  security:
+    max-failed-attempts: 5   # BR-SEC-007 fix: lockout after 5 failures
+    lockout-minutes: 15
+  clock:
+    fixed: ${HRMS_CLOCK_FIXED:}  # ISO instant; tests pin "today" so dated legacy scenarios stay valid
 
 management:
   endpoints:
@@ -56,6 +63,7 @@ spring:
       on-profile: seed
   flyway:
     locations: classpath:db/migration,classpath:db/seed
+    out-of-order: true  # schema migrations added after the V1000+ seed scripts
 
 ---
 # Phase 1 dual-run against the legacy Oracle schema (already created by the legacy DDL).

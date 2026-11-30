@@ -1,0 +1,3 @@
+hrms:
+  clock:
+    fixed: 2024-07-01T09:00:00Z  # legacy scenarios are dated 2024

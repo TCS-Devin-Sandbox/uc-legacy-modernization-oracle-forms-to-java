@@ -11,7 +11,7 @@ import org.springframework.test.context.ActiveProfiles;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
-@ActiveProfiles("seed")
+@ActiveProfiles({"seed", "it"})
 @Import(TestcontainersConfig.class)
 class HrmsApplicationTests {
 
@@ -26,7 +26,7 @@ class HrmsApplicationTests {
         Integer tables = jdbc.queryForObject(
             "select count(*) from information_schema.tables where table_schema = 'hrms' and table_name <> 'flyway_schema_history'",
             Integer.class);
-        assertThat(tables).isEqualTo(30);
+        assertThat(tables).isEqualTo(31); // 30 legacy tables + user_credentials
         assertThat(employees.count()).isEqualTo(24);
     }
 }
