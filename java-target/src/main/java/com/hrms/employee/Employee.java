@@ -1,5 +1,7 @@
 package com.hrms.employee;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
@@ -73,6 +75,7 @@ public class Employee {
     @Column(name = "EMPLOYMENT_STATUS", length = 20)
     private String employmentStatus;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "GENDER", length = 1)
     private String gender;
 
@@ -82,6 +85,7 @@ public class Employee {
     @Column(name = "MARITAL_STATUS", length = 10)
     private String maritalStatus;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "ACTIVE_FLAG", length = 1)
     private String activeFlag = "Y";
 
