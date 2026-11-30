@@ -53,3 +53,15 @@ steps:
 - **Numeric tolerance**: Salary calculations (±$0.01 for rounding differences)
 - **Date tolerance**: Timestamps (±1 second for clock differences)
 - **Wildcard**: Auto-generated IDs, employee numbers
+
+## JUnit runner (modern side)
+
+`java-target/src/test/java/com/hrms/equivalence/ScenarioEquivalenceTest.java` runs every scenario here as JUnit 5 dynamic tests against the Spring Boot API, on PostgreSQL (Testcontainers) loaded with the legacy seed data:
+
+```bash
+cd java-target && mvn verify        # needs Docker
+```
+
+- `ScenarioDriver` maps each `module:action` to a `/api/v1` call and returns snake_case fields, so expectations use the legacy names.
+- Scenarios for modules not yet listed in `ScenarioDriver.MIGRATED_MODULES` are reported as skipped; each Step 5 module PR adds its module.
+- Users log in with the seeded demo password `Welcome1` (test data only).
