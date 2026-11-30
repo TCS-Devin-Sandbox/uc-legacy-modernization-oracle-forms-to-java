@@ -24,7 +24,7 @@ import java.util.Set;
 final class ScenarioDriver {
 
     /** Modules whose REST API is migrated; scenarios for other modules are skipped. */
-    static final Set<String> MIGRATED_MODULES = Set.of("security");
+    static final Set<String> MIGRATED_MODULES = Set.of("security", "employee");
 
     static final String DEMO_PASSWORD = "Welcome1";
     private static final long ADMIN_EMP_ID = 1;
