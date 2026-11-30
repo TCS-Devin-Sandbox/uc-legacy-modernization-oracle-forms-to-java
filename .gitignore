@@ -29,3 +29,4 @@ comparison-report.json
 
 # Docker
 *.env
+frontend/.vite/
