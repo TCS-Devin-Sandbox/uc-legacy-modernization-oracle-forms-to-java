@@ -42,6 +42,20 @@ hrms:
     lockout-minutes: 15
   clock:
     fixed: ${HRMS_CLOCK_FIXED:}  # ISO instant; tests pin "today" so dated legacy scenarios stay valid
+  payroll:
+    # BR-PAY-012/015 (2024 values, formerly PKG_PAYROLL constants)
+    standard-deduction:
+      SINGLE: 14600
+      MARRIED_SEPARATE: 14600
+      MARRIED_JOINT: 29200
+      HEAD_OF_HOUSEHOLD: 21900
+    allowance-amount: 4300
+    social-security-rate: 0.062
+    social-security-wage-base: 168600
+    medicare-rate: 0.0145
+    medicare-additional-rate: 0.009
+    medicare-additional-threshold: 200000
+    default-state-rate: 0.05
 
 management:
   endpoints:
