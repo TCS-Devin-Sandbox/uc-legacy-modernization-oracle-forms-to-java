@@ -223,17 +223,20 @@ public class PayrollService {
                 from hrms.employee_tax_info where emp_id = ? and tax_year = ? and active_flag = 'Y' order by tax_info_id desc limit 1""")
             .params(empId, year).query(TaxInfo.class).optional()
             .orElse(new TaxInfo("SINGLE", 0, BigDecimal.ZERO, null)); // BR-PAY-011
+        // Latest table on or before the period year, so a new year keeps running until its brackets are loaded.
         List<Bracket> brackets = db.sql("""
                 select bracket_min, bracket_max, tax_rate, base_tax from hrms.tax_brackets
-                where tax_year = ? and filing_status = ? and state_code is null and active_flag = 'Y' order by bracket_min""")
-            .params(year, info.filingStatus()).query(Bracket.class).list();
+                where filing_status = ? and state_code is null and active_flag = 'Y'
+                  and tax_year = (select max(tax_year) from hrms.tax_brackets where tax_year <= ? and filing_status = ? and state_code is null and active_flag = 'Y')
+                order by bracket_min""")
+            .params(info.filingStatus(), year, info.filingStatus()).query(Bracket.class).list();
         if (brackets.isEmpty()) {
-            throw ApiException.badRequest("No federal tax brackets configured for " + year + " / " + info.filingStatus());
+            throw ApiException.badRequest("No federal tax brackets configured up to " + year + " / " + info.filingStatus());
         }
         detail(runId, empId, BASE_PAY, "EARNING", gross, by);
         detail(runId, empId, FED_TAX, "TAX", tax.federal(gross, info.filingStatus(), info.federalAllowances(), info.additionalFedWh(), periods, brackets).negate(), by);
         if (info.stateCode() != null) {
-            BigDecimal rate = db.sql("select tax_rate from hrms.tax_brackets where tax_year = ? and state_code = ? and active_flag = 'Y' limit 1")
+            BigDecimal rate = db.sql("select tax_rate from hrms.tax_brackets where tax_year <= ? and state_code = ? and active_flag = 'Y' order by tax_year desc limit 1")
                 .params(year, info.stateCode()).query(BigDecimal.class).optional().orElse(null);
             detail(runId, empId, STATE_TAX, "TAX", tax.state(gross, rate).negate(), by);
         }
