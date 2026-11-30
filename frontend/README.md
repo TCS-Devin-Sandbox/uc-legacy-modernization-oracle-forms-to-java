@@ -16,6 +16,7 @@ React replacement for the Oracle Forms screens (see `../migration-plan/component
 ```bash
 npm install
 npm run dev        # http://localhost:5173, in-browser mock API
+npm run dev:http   # same, against the Spring Boot backend on :8080 (.env.http)
 npm test           # Vitest + Testing Library
 npm run lint && npm run build
 ```
