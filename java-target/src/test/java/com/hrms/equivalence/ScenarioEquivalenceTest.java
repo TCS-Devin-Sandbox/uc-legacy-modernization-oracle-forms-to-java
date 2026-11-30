@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Each scenario is a JUnit container and each YAML step a test, executed in file order.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles("seed")
+@ActiveProfiles({"seed", "it"})
 @Import(TestcontainersConfig.class)
 class ScenarioEquivalenceTest {
 
