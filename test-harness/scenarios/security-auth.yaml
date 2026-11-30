@@ -9,7 +9,7 @@ steps:
     action: login
     input:
       username: "james.richardson@company.com"
-      password: "test_password_123"
+      password: "Welcome1"  # demo password for every seeded user (legacy never checked it)
     expect:
       success: true
       session_valid: true
